@@ -132,45 +132,77 @@ exitButton.addEventListener("click", ()=>{
 });
 
 
+
+
 const rightArrow = document.getElementById('right-arrow');
 const leftArrow = document.getElementById('left-arrow');
 let currentIndex = 0; //this is needed to remember Which album your currently on
 
 let isAnimating = false; //is animation happening (no)
 
-rightArrow.addEventListener("click", ()=>{
+// RIGHT ARROW - starting animation
+rightArrow.addEventListener("click", () => {
+    if (isAnimating) return;
+    isAnimating = true; /*tells JavaScript that an animation has started*/
 
-    if (isAnimating) return; //if true dont let arrows work
-    isAnimating = true; //animation happening
+    albumPic.classList.add('album-fade-out');
+});
 
-
-    currentIndex = (currentIndex + 1) % albumCoverData.length;
-    updateUi(albumCoverData[currentIndex]);
-
-     albumPic.classList.add('album-change-right'); //the animation
-
-})
-
+// LEFT ARROW - starting animation
 leftArrow.addEventListener("click", () => {
-  
     if (isAnimating) return;
     isAnimating = true;
 
+    albumPic.classList.add('album-fade-out-left');
+});
 
-  
-    currentIndex = (currentIndex - 1 + albumCoverData.length) % albumCoverData.length;
-    updateUi(albumCoverData[currentIndex]);
 
+
+/*AI generated code to fix animation for overlay=========================================*/
+/*This happenes AFTER - animationend = Waiting for animations to finish*/
+albumPic.addEventListener("animationend", (event) => {
+
+    if (event.target !== albumPic) return; /*If the animation didn't happen directly on my album information box, ignore it*/
+
+    // RIGHT ARROW FADE FINISHED
+    if (event.animationName === "album-fade-out") { /*If the right arrow's fade-out animation just finished, do the following*/
+
+        currentIndex = (currentIndex + 1) % albumCoverData.length; //update to next album
+        updateUi(albumCoverData[currentIndex]);
+
+        albumPic.classList.remove('album-fade-out');
+        albumPic.classList.add('album-change-right');
+    }
+
+    // LEFT ARROW FADE FINISHED - if album-fade-out-left finished, run the left-arrow code
+    else if (event.animationName === "album-fade-out-left") {
+
+        currentIndex = (currentIndex - 1 + albumCoverData.length) % albumCoverData.length;
+        updateUi(albumCoverData[currentIndex]);
+
+        albumPic.classList.remove('album-fade-out-left');
         albumPic.classList.add('album-change-left');
+    }
 
+    // SLIDE FINISHED
+    else if (
+        event.animationName === "album-change-right" || //the two  || means 'OR' , If the right slide-in animation OR the left slide-in animation finished, run this code
+        event.animationName === "album-change-left"
+    ) {
+        albumPic.classList.remove('album-change-right');
+        albumPic.classList.remove('album-change-left');
+
+        isAnimating = false;
+    }
 });
 
-albumPic.addEventListener("animationend", () => { //once animation is over remove the class
-    isAnimating = false; //let arrows work
-    albumPic.classList.remove('album-change-right');
-    albumPic.classList.remove('album-change-left');
+/*==================================================================================*/
 
-});
+
+
+
+
+
 
 //album icons (none for single type bc thats already set in html)
 const youtubeLogo = document.getElementById('yt-logo');

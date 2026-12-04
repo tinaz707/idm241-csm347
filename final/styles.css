@@ -42,9 +42,16 @@
 	box-sizing: border-box;
 }
 
+/*AI HELP FOR THIS: tells the browser to reserve space for the scrollbar even when it's hidden.*/
+/*So text does not shift when overlay appears*/
+html {
+    scrollbar-gutter: stable; 
+}
+
 body.no-scroll {
     overflow: hidden; /*disables scrolling*/
 }
+
 
 body{
     font-family: 'Roboto', sans-serif;
@@ -413,9 +420,12 @@ body{
                             .logo{
                                 cursor: pointer;
                                 color: white;
-                                fill: currentColor;
-                                transition: fill 0.3s ease;
+                                transition: color 0.3s ease;
                                 
+                            }
+
+                            .logo:hover {
+                                color: var(--blue);
                             }
 
                             #spotify {
@@ -675,6 +685,7 @@ body{
 }
 
 
+
  .album-change-left {
         animation: album-change-left 0.8s ease;
 }
@@ -688,5 +699,33 @@ body{
     to {
         opacity: 1;
         transform: translateX(0);
+    }
+}
+
+
+/* right*/
+.album-fade-out {
+    animation: album-fade-out 0.3s ease forwards;
+}
+
+@keyframes album-fade-out{
+    from{
+        opacity: 1;
+    }
+    to {
+        opacity: 0;
+    }
+}
+
+.album-fade-out-left {
+    animation: album-fade-out-left 0.3s ease forwards;
+}
+
+@keyframes album-fade-out-left {
+    from{
+        opacity: 1;
+    }
+    to {
+        opacity: 0;
     }
 }
