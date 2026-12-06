@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Case Study | Christina Mathews</title>
+    <link rel="stylesheet" href="normalize.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header>
+    
+    <h1>Christina Mathews | IDM 241 |  Case Study</h1>
+</header>
+
+<main>
+    <section class="overview">
+        <h2>Overview</h2>
+
+        <p>
+            Over the course of 10 weeks, I focused on improving the microinteractions of Wave to Earth's Discography page. The original interaction immediately redirects users to Spotify upon just clicking an album cover. I wanted to create a more informative and engaging experience that would allow users to learn more about the band's music before deciding where to listen to said music.
+        </p>
+
+        <p>
+            Through this project's stages of development, I created an interactive album overlay that provides additional album information, multiple listening options, and clearer visual feedback. By the end of the project, I had taken the original interaction and transformed it into a more engaging experience, all while strengthening my understanding of how small interaction details can impact a user's experience    
+        </p> 
+    </section>
+        
+    
+
+    <section class="content">
+        <h2>Context and Challenges</h2>
+        <h3>The Problem</h3>
+            <p>Wave to Earth is a South Korean indie rock band whose website showcases their music, tour dates, and even merch. When I took a deeper look into their Discography page, I found myself staring at a grid of album covers. As someone who listens to the band, I could tell they were the band's albums, but what about someone who wasn't that familiar with them? When I hovered over these album covers, the only feedback I got was the cursor changing to a pointer, signaling to me that it was interactive. Once clicked, I was immediately taken to that album's Spotify page. 
+            </p>
+
+            <p>
+                This just seemed too abrupt, especially for a page that's meant to allow a user to discover this band's music. I took it upon myself to elevate this by creating a more informative and engaging album interaction.
+            </p>
+
+            <figure>
+                 <img src="assets/wave-to-earth.com_discography.png" alt="screenshot of Wave to Earth's album grid on the Discography Page">
+                <figcaption>
+                    Image of Wave to Earth's Discography page
+                </figcaption>
+            </figure>
+           
+
+            <h3>Goals</h3>
+
+            <p>
+                I had a few goals in mind for my interaction:  
+            </p>
+
+ 
+
+            <ul>
+                <li>Provide <span>clearer visual feedback</span> for interacting with album covers</li>
+                <li>Offer <span>more information</span> about each album</li>
+                <li>Give users the <span>option to choose</span> which streaming platform to listen on</li>
+            </ul>
+
+    </section>
+
+    <section class="process">
+        <h2>Process and Insight</h2>
+        <div class="design-systems">
+            <h3>Design Systems</h3>
+            <p>Taking a look at the website's styles, I gathered the font and colors I would use for my microinteractions:</p>
+            <img src="assets/design_systems.png" alt="fonts and colors used for prototypes">
+        </div>
+
+        <div class="alpha">
+            <h3>Alpha</h3>
+            <p>
+                I started with an alpha build, recreating the original album cover interaction to better understand the technicalities of how it worked. 
+            </p>
+        </div>
+
+        <div class="beta">
+            <h3>Beta</h3>
+            <p>
+                Then I moved on to a beta build where I was able to apply my first design changes. This included a hover state where not only the cursor changed, but the album cover would grow slightly to better indicate that it was interactive.
+            </p>
+            <p>
+                Then came the click, where instead of sending users directly to Spotify, an overlay would open displaying the album's name, release date, tracklist, and links to the album on three different streaming platforms. I chose an overlay as it doesn't immediately redirect users to a new page. Instead, it allows users to choose if they want to learn more about the album before deciding if they want to listen to it.
+            </p>
+
+            <figure>
+                <video controls muted>
+                    <source src="assets/album-cover-description.mp4" type="video/mp4">
+                </video> 
+                <figcaption>
+                    Beta Build Interaction
+                </figcaption>
+            </figure>
+
+            <p>
+                During this stage, I received feedback that adding smoother transitions could help bring the interaction to life.
+            </p>
+        </div>
+
+
+        <div class="final">
+            <h3>Final</h3>
+
+            <h4>Update Prototype</h4>
+
+            <p>
+                Taking that beta build to its next step, I added a close button, which would provide a clear way to close out the overlay, especially on a mobile device. I also added arrows so users wouldn't have to click out, then click on another album, but rather swiftly go left or right to view all the albums. This would reduce the need for users to repeatedly open and close an overlay just to explore the different albums.
+            </p>
+
+            <p>
+                I also included fade-in and fade-out transitions between each overlay change to make the experience feel more fluid rather than stiff.
+            </p>
+
+            <div class="videos">
+                      <figure>
+                        <video autoplay loop muted playsinline>
+                            <source src="assets/final-arrows.mp4" type="video/mp4">
+                        </video> 
+                        <figcaption>
+                            Navigation Arrows Prototype
+                        </figcaption>
+                    </figure>
+
+                                <figure>
+                        <video autoplay loop muted playsinline>
+                            <source src="assets/final-closee.mp4" type="video/mp4">
+                        </video> 
+                        <figcaption>
+                            Close Button Prototype
+                        </figcaption>
+                    </figure>
+            </div>
+            
+        
+
+            
+
+            <h4>Feedback & Refinement</h4>
+            <p>
+                After reviewing my work with my professor, I became aware of subtle issues in my prototype, such as:
+            </p>
+            <ul>
+                <li>Inconsistent sizing during transitions between albums in my Figma prototype</li>
+                <li>Navigation arrows only triggered fade-in and fade-out animations, with no sliding transitions</li>
+                <li>Inconsistent hover feedback, as the navigation arrows and close button lacked hover color changes</li>
+            </ul>
+
+            <h4>From Prototype to Code</h4>
+                <p>
+                    Keeping in mind all the feedback and issues I identified in my Figma prototype, I jumped into coding my final build using HTML, CSS, and JavaScript. This is where I utilized AI to help implement my arrow sliding animations, taking them a step further than what I had originally prototyped in Figma. I also addressed the inconsistent sizing and added hover color changes to the arrows to create a more consistent interaction.
+                </p>
+
+        </div>
+
+
+    </section>
+
+
+    <section class="solution">
+        <h2>Solution</h2>
+        <p>
+            If you want to take a closer look at my final build, including a breakdown of each interaction's triggers, rules, and feedback,   <a href="https://idm241-csm347.vercel.app/final/build/index.html" target="_blank" rel="noopener noreferrer">you can explore it here!</a>
+        </p>
+      
+
+        <div class="videos">
+            <p>
+                Or take a look at this video, which walks through the interaction!
+            </p>
+
+            <figure>
+                <video controls muted>
+                    <source src="assets/final-build-showcase.mp4" type="video/mp4">
+                </video> 
+                <figcaption>
+                    Final Build Showcase
+                </figcaption>
+            </figure>
+        </div>
+    
+    </section>
+
+    <section class="results">
+        <h2>Results</h2>
+
+        <p>At the end of week 10, when I wrapped up my development work, I could proudly say I tackled each of my goals. By turning these goals into features, I transformed the original interaction into an experience that allows the user to explore and learn more about the band's music. 
+        </p>
+
+        <h3>Reflection</h3>
+        <p>
+            I learned more about how microinteractions work and how, even though small, they truly make a difference in a user's experience. If there was one thing I would approach differently in a project like this, I would utilize more user testing. While I was able to check my progress weekly with my professor, getting other users' eyes and feedback on it would definitely elevate this interaction in the future. But for now, I would say this was a successful ten weeks!
+        </p>
+    </section>
+
+</main>
+
+
+    
+</body>
+</html>
